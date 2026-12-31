@@ -1,4 +1,3 @@
-from typing import List
 class Solution:
     def findUnsortedSubarray(self, nums: list[int]) -> int:
         # 核心:单调栈
