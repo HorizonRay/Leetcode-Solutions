@@ -5,9 +5,9 @@ class Solution:
         jumps=farthest=current_end=0 # jumps为最少跳跃次数 farthest为扫描后能够到达的最远距离 current_end为当前能够到达的最远距离
         for i in range(n-1):
             farthest=max(farthest,i+nums[i]) # 更新最远距离
-            if i==current_end: # 这个时候才更新是为了保证jumps增加最少 同时更新current_end为在原先范围内扫描后的最远距离 从而确保jumps下一次更新的时候尽可能晚
-                jumps+=1
+            if i==current_end: # 更新current_end为在原先范围内扫描后的最远距离 确保jumps下一次更新的时候尽可能晚 同时这个时候的更新是为了保证jumps增加最少 即尽可能晚增加
                 current_end=farthest
-                if current_end>=n-1: # 能够到达
+                jumps+=1 # 这次跳跃到current_end刚刚更新的范围内的某个元素上
+                if current_end>=n-1: # 所以跳跃后就直接判断是否到达最后一个下标了 因为答案和current_end更新是同时的
                     break
         return jumps
