@@ -6,7 +6,7 @@
 #         self.right = right
 class Solution:
     def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        # 核心:双端队列
+        # 核心:双端队列(广度优先搜索(BFS))
         from collections import deque
         if not root:
             return []
