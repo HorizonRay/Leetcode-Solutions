@@ -6,6 +6,7 @@
 #         self.right = right
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        # 核心:广度优先搜索(BFS)
         from collections import deque
         if not root: # 防止root为空的时候使用val触发'NoneType'报错
             return []
